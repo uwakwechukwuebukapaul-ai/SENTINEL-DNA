@@ -1,0 +1,72 @@
+{
+  "manifest_format": "sentinel-schema-manifest/v1",
+  "manifest_id": "sqlite-main-schema-migrations-v1",
+  "backend": {
+    "kind": "sqlite",
+    "minimum_version": "3.37.0",
+    "tested_approved_versions": []
+  },
+  "scope": {
+    "namespace": "main",
+    "object": "schema_migrations",
+    "contract": "table-and-attached-explicit-indexes-triggers-only"
+  },
+  "objects": [
+    {
+      "type": "table",
+      "name": "schema_migrations",
+      "columns": [
+        {
+          "name": "version",
+          "declared_type": "INTEGER",
+          "notnull": 0,
+          "default": null,
+          "pk_position": 1,
+          "hidden": 0
+        },
+        {
+          "name": "applied_at",
+          "declared_type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk_position": 0,
+          "hidden": 0
+        }
+      ],
+      "rowid_table": true,
+      "autoincrement": false,
+      "without_rowid": false,
+      "checks": [],
+      "foreign_keys": [],
+      "indexes": [],
+      "triggers": []
+    }
+  ],
+  "creation_provenance": [
+    {
+      "path": "database.migration_runner.MigrationRunner.run",
+      "source": "database/migration_runner.py:29-64",
+      "role": "observed_creator_not_exclusive_authority",
+      "ledger_behavior": "creates ledger, reads versions, applies registered migrations, inserts applied versions"
+    },
+    {
+      "path": "database.schema.initialize_schema",
+      "source": "database/schema.py:130-143",
+      "role": "observed_creator_not_exclusive_authority",
+      "ledger_behavior": "executes core schema statements and inserts CORE_SCHEMA_VERSION with conflict-ignore behavior"
+    }
+  ],
+  "migration_governance": "UNRESOLVED",
+  "exclusions": [
+    "all application tables other than main.schema_migrations",
+    "whole-main-namespace compatibility",
+    "migration ownership, lifecycle, ordering, concurrency, completeness and production governance",
+    "data integrity, ownership integrity, effective privileges and operational readiness",
+    "PostgreSQL and staging namespace"
+  ],
+  "integrity": {
+    "algorithm": "SHA-256",
+    "canonicalization": "RFC8785",
+    "digest": "9df42fcab0785bf59bba06e6398dca2a99919e76fdb80cf026e84bcd644d53bb"
+  }
+}
